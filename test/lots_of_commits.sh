@@ -9,7 +9,7 @@
 # -x means print out simple commands before running them
 set -ex
 
-reponame="testrepo"
+reponame="lots_of_commits"
 
 rm -rf ${reponame}
 mkdir ${reponame}
