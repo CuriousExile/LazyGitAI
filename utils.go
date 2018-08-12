@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
-	"github.com/jesseduffield/gocui"
 )
 
 func splitLines(multilineString string) []string {
@@ -21,10 +20,6 @@ func splitLines(multilineString string) []string {
 		return lines[:len(lines)-1]
 	}
 	return lines
-}
-
-func trimmedContent(v *gocui.View) string {
-	return strings.TrimSpace(v.Buffer())
 }
 
 func withPadding(str string, padding int) string {
