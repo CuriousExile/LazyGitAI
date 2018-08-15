@@ -80,9 +80,6 @@ func addDutch(i18nObject *i18n.Bundle) {
 			ID:    "NoChangedFiles",
 			Other: "Geen Bestanden verandert",
 		}, &i18n.Message{
-			ID:    "NoUsernameSetErr",
-			Other: `Geen gebruikersnaam ingesteld. Doe: git config --global user.name "Jou Naam"`,
-		}, &i18n.Message{
 			ID:    "FileHasNoUnstagedChanges",
 			Other: "Het bestand heeft geen unstaged veranderingen om toe te voegen",
 		}, &i18n.Message{
@@ -158,7 +155,7 @@ func addDutch(i18nObject *i18n.Bundle) {
 			ID:    "NoBranchesThisRepo",
 			Other: "Geen branches voor deze repo",
 		}, &i18n.Message{
-			ID:    "NoTrackingThisRepo",
+			ID:    "NoTrackingThisBranch",
 			Other: "deze branch wordt niet gevolgd",
 		}, &i18n.Message{
 			ID:    "CommitWithoutMessageErr",
@@ -182,7 +179,7 @@ func addDutch(i18nObject *i18n.Bundle) {
 			ID:    "resetToThisCommit",
 			Other: "reset naar deze commit",
 		}, &i18n.Message{
-			ID:    "FixupCommit",
+			ID:    "fixupCommit",
 			Other: "Fixup commit",
 		}, &i18n.Message{
 			ID:    "NoCommitsThisBranch",
@@ -216,7 +213,7 @@ func addDutch(i18nObject *i18n.Bundle) {
 			Other: "Geen commits voor deze branch",
 		}, &i18n.Message{
 			ID:    "Error",
-			Other: "Error",
+			Other: "Fout",
 		}, &i18n.Message{
 			ID:    "resizingPopupPanel",
 			Other: "resizen popup paneel",
