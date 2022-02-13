@@ -30,28 +30,28 @@ func (self *ReflogController) GetKeybindings(opts types.KeybindingsOpts) []*type
 	bindings := []*types.Binding{
 		{
 			Key:         opts.GetKey(opts.Config.Universal.GoInto),
-			Handler:     self.checkSelected(self.handleViewReflogCommitFiles),
+			Handler:     self.checkSelected(self.enter),
 			Description: self.c.Tr.LcViewCommitFiles,
 		},
 		{
 			Key:         opts.GetKey(opts.Config.Universal.Select),
-			Handler:     self.checkSelected(self.CheckoutReflogCommit),
+			Handler:     self.checkSelected(self.checkout),
 			Description: self.c.Tr.LcCheckoutCommit,
 		},
 		{
 			Key:         opts.GetKey(opts.Config.Commits.ViewResetOptions),
-			Handler:     self.checkSelected(self.handleCreateReflogResetMenu),
+			Handler:     self.checkSelected(self.openResetMenu),
 			Description: self.c.Tr.LcViewResetOptions,
 			OpensMenu:   true,
 		},
 		{
 			Key:         opts.GetKey(opts.Config.Commits.CherryPickCopy),
-			Handler:     opts.Guards.OutsideFilterMode(self.checkSelected(self.handleCopyReflogCommit)),
+			Handler:     opts.Guards.OutsideFilterMode(self.checkSelected(self.copy)),
 			Description: self.c.Tr.LcCherryPickCopy,
 		},
 		{
 			Key:         opts.GetKey(opts.Config.Commits.CherryPickCopyRange),
-			Handler:     opts.Guards.OutsideFilterMode(self.checkSelected(self.handleCopyReflogCommitRange)),
+			Handler:     opts.Guards.OutsideFilterMode(self.checkSelected(self.copyRange)),
 			Description: self.c.Tr.LcCherryPickCopyRange,
 		},
 		{
@@ -83,7 +83,7 @@ func (self *ReflogController) context() *context.ReflogCommitsContext {
 	return self.contexts.ReflogCommits
 }
 
-func (self *ReflogController) CheckoutReflogCommit(commit *models.Commit) error {
+func (self *ReflogController) checkout(commit *models.Commit) error {
 	err := self.c.Ask(types.AskOpts{
 		Title:  self.c.Tr.LcCheckoutCommit,
 		Prompt: self.c.Tr.SureCheckoutThisCommit,
@@ -99,11 +99,11 @@ func (self *ReflogController) CheckoutReflogCommit(commit *models.Commit) error 
 	return nil
 }
 
-func (self *ReflogController) handleCreateReflogResetMenu(commit *models.Commit) error {
+func (self *ReflogController) openResetMenu(commit *models.Commit) error {
 	return self.helpers.Refs.CreateGitResetMenu(commit.Sha)
 }
 
-func (self *ReflogController) handleViewReflogCommitFiles(commit *models.Commit) error {
+func (self *ReflogController) enter(commit *models.Commit) error {
 	return self.switchToCommitFilesContext(SwitchToCommitFilesContextOpts{
 		RefName:   commit.Sha,
 		CanRebase: false,
@@ -111,10 +111,10 @@ func (self *ReflogController) handleViewReflogCommitFiles(commit *models.Commit)
 	})
 }
 
-func (self *ReflogController) handleCopyReflogCommit(commit *models.Commit) error {
+func (self *ReflogController) copy(commit *models.Commit) error {
 	return self.helpers.CherryPick.Copy(commit, self.model.FilteredReflogCommits, self.context())
 }
 
-func (self *ReflogController) handleCopyReflogCommitRange(commit *models.Commit) error {
+func (self *ReflogController) copyRange(commit *models.Commit) error {
 	return self.helpers.CherryPick.CopyRange(self.context().GetSelectedLineIdx(), self.model.FilteredReflogCommits, self.context())
 }
