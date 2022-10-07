@@ -17,6 +17,7 @@ var Stash = NewIntegrationTest(NewIntegrationTestArgs{
 	},
 	Run: func(shell *Shell, input *Input, assert *Assert, keys config.KeybindingConfig) {
 		assert.StashCount(0)
+		assert.WorkingTreeFileCount(1)
 
 		input.PressKeys(keys.Files.ViewStashOptions)
 		assert.InMenu()
@@ -26,5 +27,6 @@ var Stash = NewIntegrationTest(NewIntegrationTestArgs{
 		input.Confirm()
 
 		assert.StashCount(1)
+		assert.WorkingTreeFileCount(0)
 	},
 })
