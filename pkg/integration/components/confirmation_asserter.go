@@ -29,20 +29,16 @@ func (self *ConfirmationAsserter) Content(expected *matcher) *ConfirmationAssert
 	return self
 }
 
-func (self *ConfirmationAsserter) Confirm() *ConfirmationAsserter {
+func (self *ConfirmationAsserter) Confirm() {
 	self.checkNecessaryChecksCompleted()
 
 	self.input.Confirm()
-
-	return self
 }
 
-func (self *ConfirmationAsserter) Cancel() *ConfirmationAsserter {
+func (self *ConfirmationAsserter) Cancel() {
 	self.checkNecessaryChecksCompleted()
 
 	self.input.Press(self.input.keys.Universal.Return)
-
-	return self
 }
 
 func (self *ConfirmationAsserter) checkNecessaryChecksCompleted() {
