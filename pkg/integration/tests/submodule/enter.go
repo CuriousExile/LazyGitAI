@@ -26,12 +26,23 @@ var Enter = NewIntegrationTest(NewIntegrationTestArgs{
 		shell.Commit("add submodule")
 	},
 	Run: func(t *TestDriver, keys config.KeybindingConfig) {
+		assertInParentRepo := func() {
+			t.Views().Status().Content(Contains("repo"))
+		}
+		assertInSubmodule := func() {
+			t.Views().Status().Content(Contains("my_submodule"))
+		}
+
+		assertInParentRepo()
+
 		t.Views().Submodules().Focus().
 			Lines(
 				Contains("my_submodule").IsSelected(),
 			).
 			// enter the submodule
 			PressEnter()
+
+		assertInSubmodule()
 
 		t.Views().Files().IsFocused().
 			Press("e").
@@ -40,6 +51,8 @@ var Enter = NewIntegrationTest(NewIntegrationTestArgs{
 			}).
 			// return to the parent repo
 			PressEscape()
+
+		assertInParentRepo()
 
 		t.Views().Submodules().IsFocused()
 
