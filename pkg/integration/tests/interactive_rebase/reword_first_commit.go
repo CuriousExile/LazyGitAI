@@ -5,6 +5,9 @@ import (
 	. "github.com/jesseduffield/lazygit/pkg/integration/components"
 )
 
+// Rewording the first commit is tricky because you can't rebase from its parent commit,
+// hence having a specific test for this
+
 var RewordFirstCommit = NewIntegrationTest(NewIntegrationTestArgs{
 	Description:  "Rewords the first commit, just to show that it's possible",
 	ExtraCmdArgs: "",
