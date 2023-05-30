@@ -27,10 +27,12 @@ var SuggestionsPreset = NewIntegrationTest(NewIntegrationTestArgs{
 				Command: `git checkout {{.Form.Branch}}`,
 				Prompts: []config.CustomCommandPrompt{
 					{
-						Key:               "Branch",
-						Type:              "input",
-						Title:             "Enter a branch name",
-						SuggestionsPreset: "branches",
+						Key:   "Branch",
+						Type:  "input",
+						Title: "Enter a branch name",
+						Suggestions: config.CustomCommandSuggestions{
+							Preset: "branches",
+						},
 					},
 				},
 			},
