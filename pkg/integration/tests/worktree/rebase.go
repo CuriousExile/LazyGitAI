@@ -10,8 +10,11 @@ import (
 // Even so, if you attempt to check out that branch from another worktree git won't let you, so we need to
 // keep track of the association ourselves.
 
+// We need different logic for associated the branch depending on whether it's a main worktree or
+// linked worktree, so this test handles both.
+
 var Rebase = NewIntegrationTest(NewIntegrationTestArgs{
-	Description:  "Verify that when you start a rebase in a worktree, Lazygit still associates the worktree with the branch",
+	Description:  "Verify that when you start a rebase in a linked or main worktree, Lazygit still associates the worktree with the branch",
 	ExtraCmdArgs: []string{},
 	Skip:         false,
 	SetupConfig:  func(config *config.AppConfig) {},
@@ -27,10 +30,11 @@ var Rebase = NewIntegrationTest(NewIntegrationTestArgs{
 		t.Views().Branches().
 			Focus().
 			Lines(
-				Contains("mybranch"),
+				Contains("mybranch").IsSelected(),
 				Contains("newbranch (worktree)"),
 			)
 
+		// start a rebase on the main worktree
 		t.Views().Commits().
 			Focus().
 			NavigateToLine(Contains("commit 2")).
@@ -54,8 +58,19 @@ var Rebase = NewIntegrationTest(NewIntegrationTestArgs{
 			Lines(
 				Contains("newbranch").IsSelected(),
 				Contains("mybranch (worktree)"),
-			).
-			// switch back to main worktree
+			)
+
+		// start a rebase on the linked worktree
+		t.Views().Commits().
+			Focus().
+			NavigateToLine(Contains("commit 2")).
+			Press(keys.Universal.Edit)
+
+		t.Views().Information().Content(Contains("Rebasing"))
+
+		// switch back to main worktree
+		t.Views().Branches().
+			Focus().
 			NavigateToLine(Contains("mybranch")).
 			Press(keys.Universal.Select).
 			Tap(func() {
@@ -63,8 +78,12 @@ var Rebase = NewIntegrationTest(NewIntegrationTestArgs{
 					Title(Equals("Switch to worktree")).
 					Content(Equals("This branch is checked out by worktree repo. Do you want to switch to that worktree?")).
 					Confirm()
-
-				t.Views().Information().Content(Contains("Rebasing"))
-			})
+			}).
+			Lines(
+				Contains("(no branch").IsSelected(),
+				Contains("mybranch"),
+				// even though the linked worktree is rebasing, we still associate it with the branch
+				Contains("newbranch (worktree)"),
+			)
 	},
 })
