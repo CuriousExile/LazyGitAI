@@ -39,14 +39,8 @@ var RevertWithConflictSingleCommit = NewIntegrationTest(NewIntegrationTestArgs{
 					Confirm()
 			}).
 			Lines(
-				/* EXPECTED:
-				Proper display of revert commits is not implemented yet; we'll do this in the next PR
 				Contains("revert").Contains("CI <-- CONFLICT --- add first line"),
 				Contains("CI ◯ add second line"),
-				Contains("CI ◯ add first line"),
-				Contains("CI ◯ add empty file"),
-				ACTUAL: */
-				Contains("CI ◯ <-- YOU ARE HERE --- add second line"),
 				Contains("CI ◯ add first line"),
 				Contains("CI ◯ add empty file"),
 			)
