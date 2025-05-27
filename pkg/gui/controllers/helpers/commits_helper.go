@@ -232,6 +232,28 @@ func (self *CommitsHelper) OpenCommitMenu(suggestionFunc func(string) []*types.S
 	})
 }
 
+func (self *CommitsHelper) OpenCommitRecommendations(commitRecommendations []string) error {
+	menuItems := make([]*types.MenuItem, 0, len(commitRecommendations))
+	for i, rec := range commitRecommendations {
+		recCopy := rec
+		key := rune('1') + rune(i) // '1','2',... up to '5'
+
+		menuItems = append(menuItems, &types.MenuItem{
+			Label: recCopy,
+			OnPress: func() error {
+				self.setCommitSummary(recCopy)
+				return nil
+			},
+			Key: key,
+		})
+	}
+
+	return self.c.Menu(types.CreateMenuOptions{
+		Title: self.c.Tr.CommitRecommendationsTitle,
+		Items: menuItems,
+	})
+}
+
 func (self *CommitsHelper) addCoAuthor(suggestionFunc func(string) []*types.Suggestion) error {
 	self.c.Prompt(types.PromptOpts{
 		Title:               self.c.Tr.AddCoAuthorPromptTitle,

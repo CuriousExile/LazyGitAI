@@ -54,6 +54,10 @@ func (self *CommitMessageController) GetKeybindings(opts types.KeybindingsOpts) 
 			Key:     opts.GetKey(opts.Config.CommitMessage.CommitMenu),
 			Handler: self.openCommitMenu,
 		},
+		{
+			Key:     opts.GetKey(opts.Config.CommitMessage.CommitRecommendation),
+			Handler: self.openRecommendationMenu,
+		},
 	}
 
 	return bindings
@@ -191,6 +195,19 @@ func (self *CommitMessageController) close() error {
 func (self *CommitMessageController) openCommitMenu() error {
 	authorSuggestion := self.c.Helpers().Suggestions.GetAuthorsSuggestionsFunc()
 	return self.c.Helpers().Commits.OpenCommitMenu(authorSuggestion)
+}
+
+func (self *CommitMessageController) openRecommendationMenu() error {
+	commitDiff := self.c.Helpers().Diff.GetStagedDiff()
+	commitRecommendationsResponse := self.c.Helpers().LLM.AI.HandleMessage(commitDiff, self.c.Common.UserConfig().LLMConfig)
+	if commitRecommendationsResponse.Messages == nil || len(commitRecommendationsResponse.Messages) == 0 {
+		commitRecommendationsResponse.Messages = []string{
+			"empty",
+			"empty",
+		}
+	}
+	return self.c.Helpers().Commits.OpenCommitRecommendations(commitRecommendationsResponse.Messages)
+	// return self.c.Helpers().Commits.OpenCommitRecommendations([]string{"test", "test2"})
 }
 
 func (self *CommitMessageController) onClick(opts gocui.ViewMouseBindingOpts) error {

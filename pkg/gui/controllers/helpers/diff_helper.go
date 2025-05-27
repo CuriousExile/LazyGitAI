@@ -95,6 +95,18 @@ func (self *DiffHelper) RenderDiff() {
 	})
 }
 
+func (self *DiffHelper) GetStagedDiff() string {
+	args := []string{"--cached"}
+	cmdObj := self.c.Git().Diff.DiffCmdObj(args)
+
+	outputBytes, err := cmdObj.GetCmd().Output()
+	if err != nil {
+		return ""
+	}
+
+	return string(outputBytes)
+}
+
 // CurrentDiffTerminals returns the current diff terminals of the currently selected item.
 // in the case of a branch it returns both the branch and it's upstream name,
 // which becomes an option when you bring up the diff menu, but when you're just

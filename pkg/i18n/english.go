@@ -337,6 +337,7 @@ type TranslationSet struct {
 	TagsTitle                             string
 	MenuTitle                             string
 	CommitMenuTitle                       string
+	CommitRecommendationsTitle            string
 	RemotesTitle                          string
 	RemoteBranchesTitle                   string
 	PatchBuildingTitle                    string
@@ -1419,6 +1420,7 @@ func EnglishTranslationSet() *TranslationSet {
 		TagsTitle:                            "Tags",
 		MenuTitle:                            "Menu",
 		CommitMenuTitle:                      "Commit Menu",
+		CommitRecommendationsTitle:           "Commit Recommendations",
 		RemotesTitle:                         "Remotes",
 		RemoteBranchesTitle:                  "Remote branches",
 		PatchBuildingTitle:                   "Main panel (patch building)",
