@@ -43,3 +43,23 @@ __debug_bin
 demo/output/*
 
 coverage.out
+
+# AI assistant / agent files (never commit)
+.kiro/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.amazonq/
+.codex/
+.continue/
+.clinerules
+.roo/
+.github/copilot-instructions.md
